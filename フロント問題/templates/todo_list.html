@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="toolbar">
+  <nav class="filters">
+    <a href="/todos" class="{{ '' if status else 'active' }}">すべて</a>
+    <a href="/todos?status=open" class="{{ 'active' if status=='open' else '' }}">未完了</a>
+    <a href="/todos?status=done" class="{{ 'active' if status=='done' else '' }}">完了</a>
+  </nav>
+  <div class="count">合計: {{ items|length }} 件</div>
+</section>
+
+{% if msg %}
+  <p class="flash">
+    {{ "追加しました" if msg=="created" else ("更新しました" if msg=="updated" else ("削除しました" if msg=="deleted" else ("入力が空です" if msg=="empty" else ""))) }}
+  </p>
+{% endif %}
+
+<section>
+  <form action="/ui/todo/create" method="post" class="row">
+    <input type="text" name="content" placeholder="新しいタスク..." required />
+    <button type="submit">追加</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>内容</th>
+        <th>完了</th>
+        <th>期限</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if items %}
+        {% for t in items %}
+          {% include "partials/todo_row.html" %}
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="5" style="text-align:center;color:#777">タスクはありません</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+{% endblock %}

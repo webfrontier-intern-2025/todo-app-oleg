@@ -1,0 +1,16 @@
+<tr>
+  <td>{{ t.id }}</td>
+  <td>{{ t.content }}</td>
+  <td>{{ "✓" if t.completed else "—" }}</td>
+  <td>{{ t.deadline|fmt_date("%Y-%m-%d") }}</td>
+  <td class="actions">
+    <form action="/ui/todo/toggle" method="post">
+      <input type="hidden" name="todo_id" value="{{ t.id }}">
+      <button type="submit">{{ "未完了へ" if t.completed else "完了へ" }}</button>
+    </form>
+    <form action="/ui/todo/delete" method="post" onsubmit="return confirm('削除しますか？')">
+      <input type="hidden" name="todo_id" value="{{ t.id }}">
+      <button type="submit">削除</button>
+    </form>
+  </td>
+</tr>
