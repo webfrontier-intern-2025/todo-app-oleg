@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="/static/css/main.css">
+
+  <script>
+    window.API_BASE = "/v1/todo";
+  </script>
+
+  <script defer src="/static/js/todos.js?v=3"></script>
+</head>
+<body>
+  <h1>Todo List</h1>
+
+  <form id="form" autocomplete="off">
+    <input id="input" type="text" placeholder="やることを入力..." required>
+    <button type="submit">追加</button>
+  </form>
+
+  <div id="list">
+    <div class="empty">読み込み中...</div>
+  </div>
+</body>
+</html>

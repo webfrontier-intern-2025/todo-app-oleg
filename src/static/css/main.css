@@ -1,0 +1,296 @@
+:root {
+  --page-bg: radial-gradient(circle at top, #ffffff 0%, #f3f4f6 55%, #e5ebf3 100%);
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.06);
+  --border-strong: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #111827;
+  --accent-soft: rgba(17, 24, 39, 0.06);
+  --accent-hover: #000;
+  --radius-lg: 1rem;
+  --radius-md: .7rem;
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --todo-pill: rgba(59, 130, 246, .08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.75rem 1.1rem 2.4rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  min-height: 100vh;
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  margin-bottom: .9rem;
+  font-weight: 650;
+  font-size: 2.15rem;
+  text-align: center;
+  letter-spacing: -.01em;
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  justify-content: center;
+}
+
+h1::after {
+  content: "v1";
+  background: rgba(17, 24, 39, 0.06);
+  border: 1px solid rgba(17, 24, 39, 0.05);
+  border-radius: 999px;
+  padding: .12rem .55rem .14rem;
+  font-size: .55rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #475569;
+}
+
+form {
+  display: flex;
+  gap: .6rem;
+  margin-bottom: 1.3rem;
+  background: rgba(255, 255, 255, .75);
+  padding: .55rem .6rem;
+  border-radius: .85rem;
+  border: 1px solid rgba(255, 255, 255, .4);
+  box-shadow: 0 10px 35px rgba(148, 163, 184, 0.08);
+}
+
+input {
+  flex: 1;
+  padding: .6rem .75rem;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  background: #fff;
+  transition: border .15s ease, box-shadow .15s ease;
+  font-size: .95rem;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus {
+  outline: none;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.08);
+}
+
+button {
+  padding: .55rem 1.05rem;
+  border: none;
+  background: linear-gradient(135deg, #111827 0%, #1f2937 45%, #000 100%);
+  color: #fff;
+  border-radius: .65rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: .9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  transition: transform .08s ease-out, box-shadow .1s ease-out;
+  box-shadow: 0 7px 20px rgba(15, 23, 42, 0.22);
+  white-space: nowrap;
+}
+
+button::before {
+  content: "+";
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#list {
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 1) 0%, rgba(247, 249, 252, 1) 90%);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  min-height: 3rem;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .9rem;
+  padding: .75rem 1rem .7rem 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.035);
+  position: relative;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 999px;
+  background: #22c55e;
+  opacity: .85;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.08);
+}
+
+.item .done ~ .small:not(.delete) {
+  opacity: .55;
+}
+
+.item span {
+  flex: 1;
+  word-break: break-word;
+  margin-left: .1rem;
+  position: relative;
+  padding-right: .05rem;
+}
+
+.item span::after {
+  content: "TODO";
+  position: absolute;
+  top: -1.4rem;
+  left: 0;
+  background: var(--todo-pill);
+  color: #1d4ed8;
+  font-size: .6rem;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: .1rem .5rem .15rem;
+  letter-spacing: .04em;
+  display: inline-block;
+  pointer-events: none;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.done::after {
+  content: "できた！";
+  background: rgba(34, 197, 94, .14);
+  color: #166534;
+}
+
+.small {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(148, 163, 184, .25);
+  color: #0f766e;
+  border-radius: .4rem;
+  padding: .25rem .6rem .3rem;
+  cursor: pointer;
+  font-size: .7rem;
+  margin-left: .15rem;
+  transition: background .1s ease, transform .1s ease;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  backdrop-filter: blur(4px);
+}
+
+.small::before {
+  content: "↺";
+  font-size: .65rem;
+}
+
+.small:hover {
+  background: rgba(226, 245, 243, .9);
+  transform: translateY(-1px);
+}
+
+.small.delete {
+  background: rgba(220, 38, 38, .95);
+  border-color: rgba(220, 38, 38, 0.2);
+  color: #fff;
+}
+
+.small.delete::before {
+  content: "×";
+  font-size: .75rem;
+  line-height: 1;
+}
+
+.small.delete:hover {
+  background: rgba(185, 28, 28, 1);
+}
+
+.empty {
+  padding: 1.05rem 1.1rem 1.1rem;
+  color: var(--muted);
+  font-size: .85rem;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.empty::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 999px;
+  border: 3px solid rgba(107, 114, 128, .18);
+  border-top-color: rgba(107, 114, 128, .55);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 1.3rem .7rem 2.1rem;
+  }
+
+  form {
+    flex-direction: column;
+    gap: .5rem;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  #list {
+    border-radius: .9rem;
+  }
+
+  .item {
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+  }
+
+  .item span::after {
+    top: .2rem;
+  }
+}

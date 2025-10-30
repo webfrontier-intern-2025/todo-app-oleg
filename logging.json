@@ -38,6 +38,6 @@
     },
     "root": {
       "level": "INFO",
-      "handlers": ["consoleHandler"]
+      "handlers": ["consoleHandler", "fileHandler"]
     }
   }

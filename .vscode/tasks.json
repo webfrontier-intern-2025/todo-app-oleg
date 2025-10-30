@@ -1,17 +1,11 @@
 {
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
-  // for the documentation about the tasks.json format
   "version": "2.0.0",
   "tasks": [
     {
       "label": "サーバー起動(デバッグ)",
       "type": "shell",
       "isBackground": true,
-      "command": "export PYTHONPATH=${workspaceFolder}/src:$PYTHONPATH && export PYDEVD_DISABLE_FILE_VALIDATION=1 && /home/coder/.asdf/shims/python -m debugpy --listen localhost:5678 --wait-for-client -m uvicorn app.main:app --reload",
-
-      // This task is run before some debug tasks.
-      // Problem is, it's a watch script, and since it never exits, VSCode
-      // complains. All this is needed so VSCode just lets it run.
+      "command": "export PYTHONPATH=${workspaceFolder}/src:$PYTHONPATH && export PYDEVD_DISABLE_FILE_VALIDATION=1 && /home/coder/.asdf/shims/python -m debugpy --listen localhost:5678 --wait-for-client -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
       "problemMatcher": [
         {
           "pattern": [
@@ -25,20 +19,16 @@
           "background": {
             "activeOnStart": true,
             "beginsPattern": ".",
-            "endsPattern": ".",
+            "endsPattern": "."
           }
         }
       ]
     },
     {
-      "label": "サーバー起動",
+      "label": "サーバー起動(ローカル)",
       "type": "shell",
       "isBackground": true,
-      "command": "export PYTHONPATH=${workspaceFolder}/src:$PYTHONPATH && export PYDEVD_DISABLE_FILE_VALIDATION=1 && /home/coder/.asdf/shims/python -m uvicorn app.main:app",
-
-      // This task is run before some debug tasks.
-      // Problem is, it's a watch script, and since it never exits, VSCode
-      // complains. All this is needed so VSCode just lets it run.
+      "command": "export PYTHONPATH=${workspaceFolder}/src:$PYTHONPATH && export PYDEVD_DISABLE_FILE_VALIDATION=1 && /home/coder/.asdf/shims/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
       "problemMatcher": [
         {
           "pattern": [
@@ -52,7 +42,7 @@
           "background": {
             "activeOnStart": true,
             "beginsPattern": ".",
-            "endsPattern": ".",
+            "endsPattern": "."
           }
         }
       ]
@@ -62,7 +52,6 @@
       "type": "shell",
       "isBackground": true,
       "command": "export PYTHONPATH=${workspaceFolder}/src:$PYTHONPATH && /home/coder/.asdf/shims/python -m seed.seeder 19a7e79e655b",
-
       "problemMatcher": [
         {
           "pattern": [
@@ -76,11 +65,10 @@
           "background": {
             "activeOnStart": true,
             "beginsPattern": ".",
-            "endsPattern": ".",
+            "endsPattern": "."
           }
         }
       ]
-    },
+    }
   ]
 }
-  
